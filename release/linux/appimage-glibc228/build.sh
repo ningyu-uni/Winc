@@ -53,9 +53,10 @@ export CARGO_INCREMENTAL=0
 export CARGO_TERM_COLOR=always
 cargo build --release --locked --target "$target" -p winc -p winc-pty
 cargo xtask icons "$bundle/icons"
-# The remote server ships for x86_64 only in this AppImage (the regular release also carries
-# aarch64, which xtask builds together with it). It is a static musl binary with no C code,
-# built with the linker bundled with Rust, and carries no glibc versions.
+# The remote server ships for Linux x86_64 only in this AppImage. The regular release carries
+# every host system, but the macOS and Windows servers can only be linked on those systems (Apple
+# SDK, MSVC), so a build that runs on Linux alone has the two Linux ones at most. The server is a
+# static musl binary with no C code, built with the linker bundled with Rust: no glibc versions.
 rustup target add x86_64-unknown-linux-musl
 CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=rust-lld \
   cargo build --release --locked -p winc-server --target x86_64-unknown-linux-musl
